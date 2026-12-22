@@ -12,7 +12,7 @@ Code to it:
   fix held.
 - **`/vigilia:install`** — adds Vigilia to the project: the script tag in the
   right place for your framework, an existing Content-Security-Policy updated
-  (never loosened, never invented), and the live install verified.
+  (never loosened, never invented), and the live site checked.
 - **The `vigilia` MCP server** — so you can also just ask: *"what's broken in
   prod?"*, *"did my last fix hold?"*.
 

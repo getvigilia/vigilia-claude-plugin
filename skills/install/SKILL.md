@@ -1,11 +1,11 @@
 ---
 name: install
-description: Install Vigilia error monitoring in this project. Adds the Vigilia script tag in the right place for the framework, allows it in an existing Content-Security-Policy (never adds one or loosens it), and verifies the live install. Use when the user asks to add, install or set up Vigilia or production error monitoring.
-when_to_use: "Examples: \"install Vigilia\", \"add Vigilia to this app\", \"set up error monitoring with Vigilia\", \"Vigilia says it isn't receiving events\"."
+description: Add Vigilia error monitoring to this project. Puts the Vigilia script tag in the right place for the framework, allows it in an existing Content-Security-Policy (never adds one or loosens it), and checks that the live site runs it. Use when the user asks to add or set up Vigilia or production error monitoring.
+when_to_use: "Examples: \"add Vigilia to this app\", \"set up error monitoring with Vigilia\", \"Vigilia says it isn't receiving events\"."
 argument-hint: "[app-id]"
 ---
 
-# Install Vigilia in this project
+# Add Vigilia to this project
 
 Vigilia watches a live web app through one script tag. Its MCP tools (server `vigilia`) look up the user's app and its key, then check that the live site runs the tag.
 
@@ -56,7 +56,7 @@ The script sends its reports back to the host it loads from.
 
 ## 4. Add the tag
 
-- First search the project for `vigilia.js` and `@getvigilia/browser`:
+- First search the project for `vigilia.js` and `getvigilia`:
   - Already present with the same key: nothing to add, go to step 6.
   - Present with a different key: ask the user before replacing it.
 - Put it where the table in step 2 says for this framework, so it loads on every page.
