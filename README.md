@@ -67,6 +67,10 @@ The first entry is the plugin's server, the second a server added with
 - **Nothing runs on your machine by itself.** The plugin has no hooks, scripts
   or bundled binaries: two skills (`/vigilia:fix`, `/vigilia:install`, plain
   instructions to Claude) and one MCP server declaration.
+- **Setup commands come from the plugin, not from the server.** Every command
+  and piece of code `/vigilia:install` uses is written out in its own file;
+  Vigilia's server supplies only your app's id and its keys. `/vigilia:fix`
+  reads Vigilia's diagnosis and fix prompt as data to check against your code.
 - **One network destination for the plugin itself:** `https://app.getvigilia.com/mcp`,
   Vigilia's own server. You sign in with OAuth; Claude Code keeps the resulting
   access token in its own credential store, never in a project file. Revoke it
