@@ -3,7 +3,7 @@
 Fix what breaks in your live app without leaving Claude Code.
 
 [Vigilia](https://getvigilia.com) watches your web app, explains every problem
-in plain language and writes a fix prompt for it. This plugin connects Claude
+in plain language and suggests a fix for it. This plugin connects Claude
 Code to it:
 
 - **`/vigilia:fix`** — takes your worst open incident (or one you name), reads
@@ -35,42 +35,21 @@ add.
 
 Needs Claude Code 2.1.224 or later.
 
-## Without the plugin
-
-The MCP server works on its own too:
-
-```
-claude mcp add --transport http --scope user vigilia https://app.getvigilia.com/mcp
-```
-
-It signs in the same way, from `/mcp`. Use one or the other, not both, or
-Claude sees every Vigilia tool twice.
-
-## Approval prompts (optional)
+## Approvals
 
 Claude Code asks before each Vigilia tool call, including marking an incident
-fixed. The plugin doesn't change that; what to auto-approve is your call. We
-recommend allowing Vigilia: its tools only read and update your incidents in
-Vigilia, never your files. Add this to `~/.claude/settings.json`:
-
-```json
-{ "permissions": { "allow": ["mcp__plugin_vigilia_vigilia", "mcp__vigilia"] } }
-```
-
-The first entry is the plugin's server, the second a server added with
-`claude mcp add … vigilia`. To allow only some tools, name them instead, e.g.
-`mcp__plugin_vigilia_vigilia__list_open_incidents`. Change it any time with
-`/permissions`.
+fixed. The plugin doesn't change that.
 
 ## What the plugin runs and sends
 
 - **Nothing runs on your machine by itself.** The plugin has no hooks, scripts
   or bundled binaries: two skills (`/vigilia:fix`, `/vigilia:install`, plain
   instructions to Claude) and one MCP server declaration.
-- **Setup commands come from the plugin, not from the server.** Every command
-  and piece of code `/vigilia:install` uses is written out in its own file;
-  Vigilia's server supplies only your app's id and its keys. `/vigilia:fix`
-  reads Vigilia's diagnosis and fix prompt as data to check against your code.
+- **What comes from Vigilia's server is data, not instructions.**
+  `/vigilia:install` takes only your app's public key from it, and puts that in
+  a script tag written out in the skill. It installs no packages and handles no
+  secret keys. `/vigilia:fix` reads the diagnosis, the evidence and a suggested
+  fix, and checks them against your code.
 - **One network destination for the plugin itself:** `https://app.getvigilia.com/mcp`,
   Vigilia's own server. You sign in with OAuth; Claude Code keeps the resulting
   access token in its own credential store, never in a project file. Revoke it
