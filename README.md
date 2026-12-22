@@ -16,22 +16,15 @@ Code to it:
 - **The `vigilia` MCP server** — so you can also just ask: *"what's broken in
   prod?"*, *"did my last fix hold?"*.
 
-## Install
-
-```
-/plugin marketplace add https://getvigilia.com/claude/marketplace.json
-/plugin install vigilia@vigilia
-```
-
-Then sign in once:
+## Sign in once
 
 1. Type `/mcp` and choose `plugin:vigilia:vigilia`. If it says disabled,
    choose **Enable** first.
 2. Choose **Authenticate**. A Vigilia page opens in your browser.
 3. Keep *Read & write* (so Claude can mark incidents fixed) and click **Allow**.
 
-The plugin brings the Vigilia MCP server with it: there is nothing else to
-add.
+The plugin brings the connection to Vigilia with it: there is nothing else to
+add. The [Vigilia docs](https://getvigilia.com/docs#ai) have more on using it.
 
 Needs Claude Code 2.1.224 or later.
 
@@ -42,31 +35,31 @@ fixed. The plugin doesn't change that.
 
 ## What the plugin runs and sends
 
-- **Nothing runs on your machine by itself.** The plugin has no hooks, scripts
-  or bundled binaries: two skills (`/vigilia:fix`, `/vigilia:install`, plain
-  instructions to Claude) and one MCP server declaration.
+- **Nothing runs on your machine by itself.** The plugin is two skills
+  (`/vigilia:fix` and `/vigilia:install`, plain instructions to Claude) and the
+  connection to Vigilia's MCP server. It contains no programs.
 - **What comes from Vigilia's server is data, not instructions.**
   `/vigilia:install` takes only your app's public key from it, and puts that in
-  a script tag written out in the skill. It installs no packages and handles no
-  secret keys. `/vigilia:fix` reads the diagnosis, the evidence and a suggested
-  fix, and checks them against your code.
+  a script tag written out in the skill. `/vigilia:fix` reads the diagnosis,
+  the evidence and a suggested fix, and checks them against your code.
 - **One network destination for the plugin itself:** `https://app.getvigilia.com/mcp`,
-  Vigilia's own server. You sign in with OAuth; Claude Code keeps the resulting
-  access token in its own credential store, never in a project file. Revoke it
-  any time in Vigilia → Settings → Connected AI.
+  Vigilia's own server. You sign in with OAuth, and Claude Code keeps the
+  sign-in, never in a project file. Revoke it any time in Vigilia, under
+  Connected AI.
 - **Edits happen in your project, in your session:** `/vigilia:install` adds
   Vigilia's script tag (and, only if you already have one, a CSP allowance) to
   your code for you to review and commit. `/vigilia:fix` changes whatever
   your code needs to fix the incident. Nothing is deployed for you.
 - **The script tag talks to Vigilia too.** Once you deploy it, your site loads
   `vigilia.js` from `https://cdn.getvigilia.com` and your visitors' browsers
-  send error reports (scrubbed of emails, tokens and card numbers before they
-  are stored) back to Vigilia. That is the product working, not the plugin
-  phoning home, but it is a second host, so it is listed here.
+  send error reports (scrubbed of email addresses, card numbers and other
+  sensitive values before they are stored) back to Vigilia. That is the product
+  working, not the plugin phoning home, but it is a second host, so it is
+  listed here.
 - **Four tools write to Vigilia, never to your site or code:** `add_app`
   creates an app record and starts uptime checks on its address;
-  `create_server_key` makes the secret key for reporting backend errors (shown
-  once; Pro plan); `mark_fixed` marks an incident fixed so Vigilia can watch for
+  `create_server_key` makes the key for reporting backend errors (shown once;
+  Pro plan); `mark_fixed` marks an incident fixed so Vigilia can watch for
   it to come back; `check_install` fetches your live site's public pages and
   records the result on the app. The other seven tools only read. With
   read-only access, the first three are unavailable. Claude Code asks before
